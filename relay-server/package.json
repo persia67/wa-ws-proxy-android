@@ -1,0 +1,12 @@
+{
+  "name": "wa-ws-proxy-relay",
+  "version": "1.0.0",
+  "description": "Simple TCP relay for WA WS Proxy",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
