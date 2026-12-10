@@ -1,2 +1,33 @@
-# wa-ws-proxy-android
-WhatsApp WebSocket proxy for Android (local proxy + Cloudflare Worker / relay). Similar to tg-ws-proxy-android.
+# WA WS Proxy — پروکسی WebSocket برای واتساپ (اندروید)
+
+برنامه‌ای مشابه [tg-ws-proxy-android](https://github.com/Gramewa/tg-ws-proxy-android)، اما برای **واتساپ**.
+
+## چطور کار می‌کند
+
+```
+واتساپ ──(تنظیمات پروکسی داخلی واتساپ)──► این برنامه روی گوشی (127.0.0.1)
+        ──WebSocket روی HTTPS (443)──► Cloudflare Worker (رایگان) یا سرور شخصی
+        ──TCP──► سرورهای واتساپ (g.whatsapp.net:5222 برای چت، whatsapp.net:443 برای مدیا)
+```
+
+- واتساپ از خودش قابلیت «پروکسی» دارد. این برنامه یک پروکسی محلی روی گوشی می‌سازد که واتساپ به آن وصل می‌شود.
+- برنامه هر اتصال را داخل WebSocket روی HTTPS (پورت 443) قرار می‌دهد. از نظر فیلترینگ مثل بازدید از سایت معمولی است.
+
+## ساخت APK با GitHub Actions
+
+1. در تب **Actions** ورک‌فلو **Build APK** را دستی اجرا کنید یا با push به `main`.
+2. پس از پایان، از **Artifacts** فایل `wa-ws-proxy-android-apk` را دانلود کنید.
+
+برای ساخت محلی: پروژه را در Android Studio باز کنید.
+
+## استفاده
+
+1. آدرس Worker و توکن را وارد کنید → تست اتصال.
+2. شروع پروکسی.
+3. در واتساپ: تنظیمات ← فضای ذخیره‌سازی و داده‌ها ← پروکسی
+   - آدرس: `127.0.0.1`
+   - پورت چت: `8443` (TLS) یا `5222`
+   - پورت مدیا: `7777`
+
+## مجوز
+MIT.
